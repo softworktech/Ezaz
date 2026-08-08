@@ -3,6 +3,7 @@
 import { DialogTrigger } from "@/components/ui/dialog"
 
 import { useState, useMemo, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { productsApi, categoriesApi, brandsApi, authApi, cartApi, ordersApi, setToken, STORAGE_URL } from "@/lib/api"
 import { useCartStore } from "@/lib/cart-store"
 import {
@@ -1315,7 +1316,9 @@ export default function EcommercePage() {
                         src={product.image || "/placeholder.svg"}
                         alt={language === "bn" ? product.name : product.nameEn}
                         fill
+                        unoptimized
                         className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                        onError={(e: any) => { e.currentTarget.src = "/placeholder.svg" }}
                       />
                     </div>
                     
@@ -1359,7 +1362,10 @@ export default function EcommercePage() {
                       </div>
                     </div>
 
-                    <h3 className="font-bold text-xs sm:text-base text-slate-800 dark:text-slate-100 mb-1 line-clamp-2 leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <h3
+                      className="font-bold text-xs sm:text-base text-slate-800 dark:text-slate-100 mb-1 line-clamp-2 leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors cursor-pointer"
+                      onClick={() => { if (typeof window !== 'undefined') window.location.href = `/products/${product.id}` }}
+                    >
                       {language === "bn" ? product.name : product.nameEn}
                     </h3>
                     
