@@ -1,0 +1,12 @@
+{
+  "env": {
+    "NEXT_PUBLIC_API_URL": "https://softworktech.com/Ezaz/api",
+    "NEXT_PUBLIC_STORAGE_URL": "https://softworktech.com/Ezaz/storage"
+  },
+  "build": {
+    "env": {
+      "NEXT_PUBLIC_API_URL": "https://softworktech.com/Ezaz/api",
+      "NEXT_PUBLIC_STORAGE_URL": "https://softworktech.com/Ezaz/storage"
+    }
+  }
+}
