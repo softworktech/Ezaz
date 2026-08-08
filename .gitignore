@@ -16,8 +16,11 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
-.env*
+# env files (keep .env.production for Vercel)
+.env
+.env.local
+.env.development
+.env*.local
 
 # vercel
 .vercel
